@@ -82,7 +82,7 @@ Arguments passed to the script can be accessed via ```sys.args```
 
 The primitive types are: ```bool```, ```int```, ```float```, ```str```
 
-### bool
+## ```bool```
 ```bool``` can either be ```true``` or ```false```
 ```lisp
 >>> true
@@ -136,7 +136,7 @@ Common ```bool``` functions
   * ```bool``` converts argument into a bool
   * ```bool?``` is value a bool? 
 
-### int
+## ```int```
 
 ```int``` is a 64bit signed integer. 
 
@@ -188,8 +188,70 @@ true
 1024
 ```
 
-### float
+## ```float```
+
+```float``` is a 64bit IEEE 754 floating point number.
+
+TODO - constants, etc.
 
 In Slisp, there is no implicit conversion to bool, float, etc. If this is your intention you'll need to explicitly convert the value.
 
-### str
+## ```str```
+
+TODO
+
+## Variables
+
+set, unset
++=, ..
+
+## ```Complex Types```
+
+Current complex types are ```list``` and ```fn```.
+
+## ```list```
+
+```lisp
+>>> (1 2 3)
+(1 2 3)
+>>> (list 1 2 3)
+(1 2 3)
+>>> '(1 2 3)
+(1 2 3)
+>>> (quote (1 2 3))
+(1 2 3)
+```
+
+dotted lists are not supported
+
+first, rest
+length, take, skip
+at, nth
+reverse
+(1 .. 10)
+
+## ```fn``` (Functions)
+
+lambda, fn, def
+higher order functions: apply, filter, map, reduce, zip, take, skip, any, all, 
+
+## Evaluation, Looping, Etc.
+
+quote, unquote
+if, cond, switch, while
+for, foreach
+let
+begin
+
+## I/O
+
+console i/o
+print, display
+prompt
+
+file i/o
+
+## Reflection
+
+## Multiple Script Files
+import
