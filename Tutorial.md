@@ -46,7 +46,8 @@ Arguments passed to the script can be accessed via ```sys.args```
     ```lisp
     >>> (help +)
     (+ .. values) -> value
-    add each value and return result. all values must be same type which can be: int, float, str, list
+    add each value and return result. all values must be same type which can be: int, float,
+    str, list
     Example: (+ 2 3) => 5
     Example: (+ "a" "bc") => "abc"
 
@@ -68,6 +69,8 @@ Arguments passed to the script can be accessed via ```sys.args```
     ()
     >>>
     ```
+
+* Finally, unit tests can be an excellent source of documentation. You can peruse them by checking out the source.
 
 ## Comments
 ```lisp
@@ -124,8 +127,69 @@ Notes:
       * unregister every function from infix form
         * See ```infix-unregister```
 
+Common ```bool``` functions
+* Logical
+  * ```and```, ```&&```
+  * ```or```, ```||```
+  * ```not```, ```!```
+* Type functions
+  * ```bool``` converts argument into a bool
+  * ```bool?``` is value a bool? 
+
 ### int
 
+```int``` is a 64bit signed integer. 
+
+```lisp
+>>> 42
+42
+>>> -21
+-21
+```
+
+```int```s can be entered in decimal, hexadecimal or binary
+```lisp
+>>> 0xc
+12
+>>> 0b1100
+12
+```
+
+Standard comparison operators are supported: ```<```, ```<=```, ```==```, ```!=```, ```>=```, ```>```.
+Note: ```==``` is for equality; ```=``` is for assignment.
+
+```lisp
+>>> 3 > 4
+false
+>>> (> 3 2 1 0)
+true
+```
+
+Common ```int``` functions:
+* Arithmetic: ```+```, ```-```, ```*```, ```/```
+* Exponential: ```**```, ```pow```
+* Base conversion: ```bin```, ```hex```, ```dec```
+* Predicates: ```zero?```, ```even?```, ```odd?```
+* Aggregate: ```min```, ```max```
+* Bitwise: ```|```, ```&```, ```^```, ```~```, ```<<```, ```>>```
+* Variable arithmetic updates: ```++```, ```-```, ```+=```, ```-=```, ```*=```, ```/=```, ```%=```, ```!=```
+* Variable bitwise update: ```&=```, ```|=```, ```^=```, ```~=```, ```<<=```, ```>>=```
+* Conversion and test: ```int```, ```int?```
+* Other: ```%```, ```abs```, ```incr```, ```decr```
+
+```lisp
+>>> (* 1 2 3)
+6
+>>> 2 ** 3
+8
+>>> (even? 42)
+true
+>>> 1 << 10
+1024
+```
+
 ### float
+
+In Slisp, there is no implicit conversion to bool, float, etc. If this is your intention you'll need to explicitly convert the value.
 
 ### str
