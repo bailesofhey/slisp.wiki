@@ -1,16 +1,131 @@
-# Getting Started
+## Getting Started
 * Download binary
   1. Extract to **some folder**
   1. Open command prompt to **some folder** and run slisp with no args to drop into REPL
-   * Alternatively, you add **some folder** to your PATH and run slisp from any folder
+    * Alternatively, you add **some folder** to your PATH and run slisp from any folder
 * Download source
   1. Build Release using Visual Studio 2015
   1. (Optional) Run the unit tests (Google Test VS plugin is extremely useful)
   1. Open command prompt to x64\Release and run slisp with no args
 
-# Getting Help
-1. All builtin functions are documented in help.xhtml that 
-
-```lisp
->>> (help)
+## Command Line Args
 ```
+> slisp --help
+
+usage: slisp [option] [code | file] [arg] ...
+Options and arguments:
+-h   : help
+-i   : run REPL after running code or file
+file : program read from script file (e.g. script.slisp)
+code : program passed in as string
+```
+
+| command line           | meaning                               |
+| ---------------------- | ------------------------------------- |
+| slisp                  | Run the REPL                          |
+| slisp "(+ 1 2)"        | Run code and exit                     |
+| slisp script.slisp     | Run script.slisp and exit             |
+| slisp -i "(+ 1 2)"     | Run code and drop into REPL           |
+| slisp -i script.slisp  | Run script.slisp and drop into REPL   |
+| slisp script.slisp foo | Run script.slisp passing "foo" as arg |
+
+Arguments passed to the script can be accessed via ```sys.args```
+```lisp
+>>> sys.args
+("foo")
+```
+
+## Exiting the REPL
+```lisp
+>>> (quit)
+```
+
+## Getting Help
+* All builtin functions are documented in help.xhtml
+* From the REPL, you can get help on a particular function
+    ```lisp
+    >>> (help +)
+    (+ .. values) -> value
+    add each value and return result. all values must be same type which can be: int, float, str, list
+    Example: (+ 2 3) => 5
+    Example: (+ "a" "bc") => "abc"
+
+    ()
+    >>>
+    ```
+    Like the api documentation, this will show the signature(s), description and examples
+
+* You can also dump all possible functions
+    ```lisp
+    >>> (help)
+    (! expression) -> bool
+    (!= .. values) -> bool
+    (% .. values) -> int
+    ...
+    (|= symbol value) -> value
+    (|| .. expressions) -> bool
+    (~ int) -> int
+    ()
+    >>>
+    ```
+
+## Comments
+```lisp
+>>> # this is a comment
+>>>
+```
+
+## Primitive Types
+
+The primitive types are: ```bool```, ```int```, ```float```, ```str```
+
+### bool
+```bool``` can either be ```true``` or ```false```
+```lisp
+>>> true
+true
+>>> false
+false
+>>> (and true false)
+false
+>>> (&& true false)
+false
+>>> true and false 
+false
+```
+
+Notes:
+* ```and``` and ```&&``` are equivalent
+* ```&``` is **bitwise and** which is **not** equivalent 
+* What's with the last expression - infix and no enclosing parenthesis?
+  * While in the REPL, if your expression fits on a single line you can omit the top level enclosing parens. This is called **implicit default sexp**. This syntactic sugar only works when the function you call has at least one arg  
+      
+      ```lisp
+      >>> (and true true false)
+      false
+      >>> and true true false
+      false
+      >>> help
+      <Function:help>
+      ```
+   
+  * Slisp has support for calling functions in infix form
+
+      ```lisp
+      >>> (true and true and false)
+      ```
+
+    * This was added to ease readability of certain expressions
+    * Many builtin functions can be called using infix form
+    * You can even register your own functions so that they can be called using infix form
+      * See ```infix-register```
+    * If you are offended by infix form used within a lisp you can
+      * always call functions in prefix form (you are not required to use it) 
+      * unregister every function from infix form
+        * See ```infix-unregister```
+
+### int
+
+### float
+
+### str
