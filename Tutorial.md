@@ -1,5 +1,3 @@
-# Slisp Tutorial
-
 # Getting Started
 * Download binary
   1. Extract to **some folder**
