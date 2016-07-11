@@ -275,7 +275,7 @@ Common ```str``` functions
 
 ## Variables
 
-Variables are mutable and lexically scoped.
+Variables are mutable and dynamically scoped (using set) or lexically scoped (using let).
 
 ```lisp
 >>> (set n 42)
@@ -298,7 +298,7 @@ Variables are mutable and lexically scoped.
 Error: Interpreter: Unknown symbol: n
 __default_sexp__: Failed to evaluate arg: 1
 
->>> # you can also lexically bind variables
+>>> # you can also lexically scope variables
 >>> (let ((a 3) (b 4)) (+ a b))
 7
 ```
@@ -309,6 +309,7 @@ Current complex types are ```list``` and ```fn```.
 
 ## ```list```
 
+List is a doubly linked heterogeneous list. In Lisp, both code and data are represented using lists - this design choice (homoiconicity) and the tools to take advantage of it (macros) are the source of lisp's power. We'll get to macros later (coming soon). 
 
 ```lisp
 >>> (1 2 3)
