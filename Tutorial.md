@@ -46,8 +46,8 @@ Arguments passed to the script can be accessed via ```sys.args```
     ```lisp
     >>> (help +)
     (+ .. values) -> value
-    add each value and return result. all values must be same type which can be: int, float,
-    str, list
+    add each value and return result. all values must be same type which can be: int,
+    float, str, list
     Example: (+ 2 3) => 5
     Example: (+ "a" "bc") => "abc"
 
@@ -166,13 +166,12 @@ true
 Common ```int``` functions:
 * Arithmetic: ```+```, ```-```, ```*```, ```/```
 * Exponential: ```**```, ```pow```
-* Base Conversion: ```bin```, ```hex```, ```dec```
-* Predicates: ```zero?```, ```even?```, ```odd?```
+* Base Conversion: ```bin```, ```hex```, ```dec``` 
 * Aggregate: ```min```, ```max```
 * Bitwise: ```|```, ```&```, ```^```, ```~```, ```<<```, ```>>```
-* Variable Arithmetic Updates: ```++```, ```-```, ```+=```, ```-=```, ```*=```, ```/=```, ```%=```, ```!=```
-* Variable Bitwise Updates: ```&=```, ```|=```, ```^=```, ```~=```, ```<<=```, ```>>=```
-* Coercion and Test: ```int```, ```int?```
+* Update: ```++```, ```--```, ```+=```, ```-=```, ```*=```, ```/=```, ```%=```, ```!=```
+* Update (Bitwise): ```&=```, ```|=```, ```^=```, ```~=```, ```<<=```, ```>>=```
+* Coercion and Predicates: ```int```, ```int?```, ```zero?```, ```even?```, ```odd?```
 * Other: ```%```, ```abs```, ```incr```, ```decr```
 
 ```lisp
@@ -238,28 +237,73 @@ __default_sexp__: Failed to evaluate arg: 1
 
 Common float functions:
 * Arithmetic: ```+```, ```-```, ```*```, ```/```, 
+* Update: ```+=```, ```-=```, ```*=```, ```/=```
 * Exponentiation: ```**```, ```pow```, ```exp```, ```sqrt```, ```log```
-* Comparison: ```<=```, ```<```, ```==```, ```!=```, ```>=```, ```>```
+* Comparison: ```<```, ```<=```, ```==```, ```!=```, ```>=```, ```>```
 * Trig:
   * Regular: ```cos```, ```sin```, ```tan```
   * Arc: ```acos```, ```asin```, ```atan```, ```atan2```
   * Hyperbolic: ```sinh```, ```cosh```, ```tanh```
   * Arc Hyperbolic: ```acosh```, ```acosh```, ```atanh```
-* Rounding: ```ceil```, ```floor```
+* Rounding: ```ceil```, ```floor```, ```round```
 * Aggregation: ```min```, ```max```
-* Coercion and Test: ```float```, ```float?```
+* Coercion and Predicates: ```float```, ```float?```
 * Other: ```abs```
 
-## ```str```
+## ```str``` (String)
 
-TODO
+```str``` is a mutable string of ascii characters (Unicode coming soon).
+
+```lisp
+>>> "foo"
+"foo"
+>>> "foo" + "bar"
+"foobar"
+>>> (format "{0} is {1}" "john" 42)
+"john is 42"
+```
+
+Common ```str``` functions
+* Building: ```+```, ```format```, ```split```, ```join```
+* Update: ```+=```
+* Comparison: ```compare```, ```<```, ```<=```, ```==```, ```!=```, ```>=```, ```>```
+* Indexing: ```at``` / ```nth```, ```substr```, ```first``` / ```front``` / ```head```, ```rest``` / ```tail```, ```last```
+* Searching: ```contains```, ```find```, ```rfind```, ```startswith```, ```endswith```
+* Manipulation: ```upper```, ```lower```, ```replace```, ```reverse```, ```trim``` 
+* Coercion and Predicates: ```str```, ```str?```, ```empty?```
+* Other: ```length``` 
 
 ## Variables
 
-set, unset
-+=, ..
+Variables are mutable and lexically scoped.
 
-## ```Complex Types```
+```lisp
+>>> (set n 42)
+42
+>>> (= s "hello")
+"hello"
+>>> f = 3.14 
+3.14
+>>> n += 1
+43
+>>> (+= s " world")
+"hello world"
+>>> (f += 2.0)
+6.2800000000000002
+>>>
+>>> # unset a variable
+>>> (unset n)
+43
+>>> n
+Error: Interpreter: Unknown symbol: n
+__default_sexp__: Failed to evaluate arg: 1
+
+>>> # you can also lexically bind variables
+>>> (let ((a 3) (b 4)) (+ a b))
+7
+```
+
+## Complex Types
 
 Current complex types are ```list``` and ```fn```.
 
