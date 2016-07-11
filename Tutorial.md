@@ -132,9 +132,7 @@ Common ```bool``` functions
   * ```and```, ```&&```
   * ```or```, ```||```
   * ```not```, ```!```
-* Type functions
-  * ```bool``` converts argument into a bool
-  * ```bool?``` is value a bool? 
+* Coercion and Test: ```bool```, ```bool?``` 
 
 ## ```int```
 
@@ -168,13 +166,13 @@ true
 Common ```int``` functions:
 * Arithmetic: ```+```, ```-```, ```*```, ```/```
 * Exponential: ```**```, ```pow```
-* Base conversion: ```bin```, ```hex```, ```dec```
+* Base Conversion: ```bin```, ```hex```, ```dec```
 * Predicates: ```zero?```, ```even?```, ```odd?```
 * Aggregate: ```min```, ```max```
 * Bitwise: ```|```, ```&```, ```^```, ```~```, ```<<```, ```>>```
-* Variable arithmetic updates: ```++```, ```-```, ```+=```, ```-=```, ```*=```, ```/=```, ```%=```, ```!=```
-* Variable bitwise update: ```&=```, ```|=```, ```^=```, ```~=```, ```<<=```, ```>>=```
-* Conversion and test: ```int```, ```int?```
+* Variable Arithmetic Updates: ```++```, ```-```, ```+=```, ```-=```, ```*=```, ```/=```, ```%=```, ```!=```
+* Variable Bitwise Updates: ```&=```, ```|=```, ```^=```, ```~=```, ```<<=```, ```>>=```
+* Coercion and Test: ```int```, ```int?```
 * Other: ```%```, ```abs```, ```incr```, ```decr```
 
 ```lisp
@@ -192,9 +190,69 @@ true
 
 ```float``` is a 64bit IEEE 754 floating point number.
 
-TODO - constants, etc.
+```slisp
+>>> 3.14
+3.14
+>>> # Scientific notation supported
+>>> 1.123e14
+112300000000000
+>>> -6.022e-23
+-6.0220000000000005e-23
+```
 
-In Slisp, there is no implicit conversion to bool, float, etc. If this is your intention you'll need to explicitly convert the value.
+There's no rational type (yet)
+
+```slisp
+>>> 22/7
+Error: Parse Error: Unknown token: 22/7
+
+>>> # Oops, that didn't work. Infix math needs whitespace
+>>> 22 / 7
+3
+>>> # That parsed, but the result isn't a float because integer division was used
+>>> 22 / 7.
+Error: /: Expecting: int. Got: float
+__default_sexp__: Failed to evaluate arg: 1
+
+>>> # This trick works in other languages, but not this one (by design)
+>>> 22. / 7.
+3.1428571428571428
+>>> # There we go
+>>> (float 22) / (float 7)
+3.1428571428571428
+>>> # That works too
+>>> PI
+3.1415926535897931
+>>> # constants PI and E are defined
+```
+
+In Slisp, there is no implicit conversion to bool, float, etc. If this is your intention you'll need to explicitly coerce the value into the type you expect.
+
+```lisp
+>>> PI + 1
+Error: +: Expecting: float. Got: int
+__default_sexp__: Failed to evaluate arg: 1
+
+>>> PI + (float 1)
+4.1415926535897931
+>>> (int PI) + 1
+4
+>>>
+```
+
+Common float functions:
+* Arithmetic: ```+```, ```-```, ```*```, ```/```, 
+* Exponentiation: ```**```, ```pow```, ```exp```, ```sqrt```, ```log```
+* Comparison: ```<=```, ```<```, ```==```, ```!=```, ```>=```, ```>```
+* Trig:
+  * Regular: ```cos```, ```sin```, ```tan```
+  * Arc: ```acos```, ```asin```, ```atan```, ```atan2```
+  * Hyperbolic: ```sinh```, ```cosh```, ```tanh```
+  * Arc Hyperbolic: ```acosh```, ```acosh```, ```atanh```
+* Rounding: ```ceil```, ```floor```
+* Aggregation: ```min```, ```max```
+* Coercion and Test: ```float```, ```float?```
+* Other: ```abs```
 
 ## ```str```
 
