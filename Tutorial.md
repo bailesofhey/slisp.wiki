@@ -169,8 +169,8 @@ Common ```int``` functions:
 * Base Conversion: ```bin```, ```hex```, ```dec``` 
 * Aggregate: ```min```, ```max```
 * Bitwise: ```|```, ```&```, ```^```, ```~```, ```<<```, ```>>```
-* Update: ```++```, ```--```, ```+=```, ```-=```, ```*=```, ```/=```, ```%=```, ```!=```
-* Update (Bitwise): ```&=```, ```|=```, ```^=```, ```~=```, ```<<=```, ```>>=```
+* Manipulate: ```++```, ```--```, ```+=```, ```-=```, ```*=```, ```/=```, ```%=```, ```!=```
+* Manipulate (Bitwise): ```&=```, ```|=```, ```^=```, ```~=```, ```<<=```, ```>>=```
 * Coercion and Predicates: ```int```, ```int?```, ```zero?```, ```even?```, ```odd?```
 * Other: ```%```, ```abs```, ```incr```, ```decr```
 
@@ -237,7 +237,7 @@ __default_sexp__: Failed to evaluate arg: 1
 
 Common float functions:
 * Arithmetic: ```+```, ```-```, ```*```, ```/```, 
-* Update: ```+=```, ```-=```, ```*=```, ```/=```
+* Manipulate: ```+=```, ```-=```, ```*=```, ```/=```
 * Exponentiation: ```**```, ```pow```, ```exp```, ```sqrt```, ```log```
 * Comparison: ```<```, ```<=```, ```==```, ```!=```, ```>=```, ```>```
 * Trig:
@@ -248,6 +248,7 @@ Common float functions:
 * Rounding: ```ceil```, ```floor```, ```round```
 * Aggregation: ```min```, ```max```
 * Coercion and Predicates: ```float```, ```float?```
+* Constants: ```PI```, ```E```
 * Other: ```abs```
 
 ## ```str``` - String
@@ -265,17 +266,21 @@ Common float functions:
 
 Common ```str``` functions
 * Building: ```+```, ```format```, ```split```, ```join```
-* Update: ```+=```
 * Comparison: ```compare```, ```<```, ```<=```, ```==```, ```!=```, ```>=```, ```>```
-* Indexing: ```at``` / ```nth```, ```substr```, ```first``` / ```front``` / ```head```, ```rest``` / ```tail```, ```last```
+* Indexing:
+  * First element: ```first``` / ```front``` / ```head``` / ```car```
+  * Last element: ```last``` / ```back```
+  * Nth element: ```at``` / ```nth```
+  * Elements After First: ```rest``` / ```tail``` / ```cdr```
+  * Elements After Nth: ```substr```
 * Searching: ```contains```, ```find```, ```rfind```, ```startswith```, ```endswith```
-* Manipulation: ```upper```, ```lower```, ```replace```, ```reverse```, ```trim``` 
+* Manipulate: ```+=```, ```upper```, ```lower```, ```replace```, ```reverse```, ```trim``` 
 * Coercion and Predicates: ```str```, ```str?```, ```empty?```
 * Other: ```length``` 
 
-## Variables
+## Symbols - Variables
 
-Variables are mutable and dynamically scoped (using set) or lexically scoped (using let).
+Variables are called ```symbols``` and are mutable and dynamically scoped (using set) or lexically scoped (using let).
 
 ```lisp
 >>> (set n 42)
@@ -301,6 +306,43 @@ __default_sexp__: Failed to evaluate arg: 1
 >>> # you can also lexically scope variables
 >>> (let ((a 3) (b 4)) (+ a b))
 7
+>>> a
+Error: Interpreter: Unknown symbol: a
+__default_sexp__: Failed to evaluate arg: 1
+
+```
+
+Common ```symbol``` functions:
+* Defining new symbols: ```set``` / ```=```, ```def```, ```let```
+* Un-Define symbols: ```unset```
+* Reflection: ```symbols```, ```type```
+* Coercion and Test: ```symbol```, ```symbol?```
+
+## ```quote``` and ```unquote``` - Evaluation Rules
+
+Slisp, like all Lisps have the ability to prevent and force evaluation using ```quote``` and ```unquote```
+
+```
+>>> a
+Error: Interpreter: Unknown symbol: a
+__default_sexp__: Failed to evaluate arg: 1
+
+>>> (quote a)
+a
+>>> 'a
+a
+>>> # using a single quote is shorthand
+>>> (+ 1 2)
+3
+>>> '(+ 1 2)
+(+ 1 2)
+>>> (set expr '(+ 1 2))
+(+ 1 2)
+>>> expr
+(+ 1 2)
+>>> (unquote expr)
+3
+>>>
 ```
 
 ## Complex Types
@@ -312,28 +354,77 @@ Current complex types are ```list``` and ```fn```.
 List is a doubly linked heterogeneous list. In Lisp, both code and data are represented using lists - this design choice (homoiconicity) and the tools to take advantage of it (macros) are the source of lisp's power. We'll get to macros later (coming soon). 
 
 ```lisp
->>> (1 2 3)
-(1 2 3)
 >>> (list 1 2 3)
 (1 2 3)
 >>> '(1 2 3)
 (1 2 3)
->>> (quote (1 2 3))
+>>> (1 2 3)
 (1 2 3)
 ```
 
-dotted lists are not supported
+Notes:
+* There's couple interesting things going on in these examples
+  * The ```list``` function evaluates all its arguments, while quoting the list does not.
+    
+      ```lisp
+      >>> (list 0 (+ 1 2))
+      (0 3)
+      >>> '(0 (+ 1 2))
+      (0 (+ 1 2))
+      ```
+  * The last example is syntactic sugar that's unique to Slisp - if an s-exp starts with a primitive (not a symbol) then it calls the ```list``` function. 
+* While you can build up lists with ```cons```, and rip them apart with ```car``` and ```cdr```, this is not recommended:
+  * Can be a hindrance to readability
+  * Dotted lists are not supported
 
-first, rest
-length, take, skip
-at, nth
-reverse
-(1 .. 10)
+Common ```list``` functions:
+* Building: ```list```, ```+```, ```cons```, ```range``` / ```..```, ```split```
+* Indexing:
+  * First element: ```first``` / ```front``` / ```head``` / ```car```
+  * Last element: ```last``` / ```back```
+  * Nth element: ```at``` / ```nth```
+  * Elements After First: ```rest``` / ```tail``` / ```cdr```
+  * Elements After Nth: ```skip```, ```take```
+* Manipulate: ```+=```, ```reverse```
+* Coercion and Predicates: ```list```, ```list?```, ```atom?```, ```empty?```
+* Constants: ```nil``` / ```()```
+* Other: ```length```
 
 ## ```fn``` - Functions
 
-lambda, fn, def
-higher order functions: apply, filter, map, reduce, zip, take, skip, any, all, 
+In Slisp, functions are first class objects.
+
+```lisp
+>>> (lambda (x) (+ x 2))
+<Function>
+>>> (fn (x) (+ x 2))
+<Function>
+>>> # fn is an alias for lambda
+>>>
+>>> (map (fn (x) (+ x 2)) (10 20 30))
+(12 22 32)
+>>>
+>>> (set plusTwo (fn (x) (+ x 2)))
+<Function>
+>>> (def plusTwo (x) (+ x 2))
+<Function>
+>>> # def is shorthand for (set .. (fn ..))
+>>>
+>>> (map plusTwo (10 20 30))
+(12 22 32)
+>>>
+>>> (apply + (1 .. 100))
+5050
+```
+
+Slisp like other Lisps is uses prefix form to call functions. However, it can also use infix form if you tell it to for a particular function (see ```infix-register```). All of the arithmetic functions are automatically registered.
+
+Common ```fn``` (higher order) functions:
+* Building: ```fn``` / ```lambda```, ```def```
+* Evaluation: ```apply```
+* List sequencing: ```take```, ```skip```
+* List transforms: ```filter```, ```map```, ```reduce```, ```zip```
+* Predicates: ```fn?```, ```any```, ```all```
 
 ## Evaluation, Looping, Etc.
 
