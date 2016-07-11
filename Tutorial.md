@@ -250,7 +250,7 @@ Common float functions:
 * Coercion and Predicates: ```float```, ```float?```
 * Other: ```abs```
 
-## ```str``` (String)
+## ```str``` - String
 
 ```str``` is a mutable string of ascii characters (Unicode coming soon).
 
@@ -309,6 +309,7 @@ Current complex types are ```list``` and ```fn```.
 
 ## ```list```
 
+
 ```lisp
 >>> (1 2 3)
 (1 2 3)
@@ -328,7 +329,7 @@ at, nth
 reverse
 (1 .. 10)
 
-## ```fn``` (Functions)
+## ```fn``` - Functions
 
 lambda, fn, def
 higher order functions: apply, filter, map, reduce, zip, take, skip, any, all, 
