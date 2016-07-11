@@ -198,11 +198,7 @@ true
 112300000000000
 >>> -6.022e-23
 -6.0220000000000005e-23
-```
-
-There's no rational type (yet)
-
-```slisp
+>>>
 >>> 22/7
 Error: Parse Error: Unknown token: 22/7
 
