@@ -1,1 +1,1 @@
-Welcome to the slisp wiki!
+Check out the [[Tutorial]].
