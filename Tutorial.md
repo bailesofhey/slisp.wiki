@@ -50,9 +50,6 @@ Arguments passed to the script can be accessed via ```sys.args```
     float, str, list
     Example: (+ 2 3) => 5
     Example: (+ "a" "bc") => "abc"
-
-    ()
-    >>>
     ```
     Like the api documentation, this will show the signature(s), description and examples
 
@@ -66,8 +63,6 @@ Arguments passed to the script can be accessed via ```sys.args```
     (|= symbol value) -> value
     (|| .. expressions) -> bool
     (~ int) -> int
-    ()
-    >>>
     ```
 
 * Finally, unit tests can be an excellent source of documentation. You can peruse them by checking out the source.
@@ -75,7 +70,6 @@ Arguments passed to the script can be accessed via ```sys.args```
 ## Comments
 ```lisp
 >>> # this is a comment
->>>
 ```
 
 ## Primitive Types
@@ -116,6 +110,7 @@ Notes:
 
       ```lisp
       >>> (true and true and false)
+      false
       ```
 
     * This was added to ease readability of certain expressions
@@ -232,7 +227,6 @@ __default_sexp__: Failed to evaluate arg: 1
 4.1415926535897931
 >>> (int PI) + 1
 4
->>>
 ```
 
 Common float functions:
@@ -309,7 +303,6 @@ __default_sexp__: Failed to evaluate arg: 1
 >>> a
 Error: Interpreter: Unknown symbol: a
 __default_sexp__: Failed to evaluate arg: 1
-
 ```
 
 Common ```symbol``` functions:
@@ -342,7 +335,6 @@ a
 (+ 1 2)
 >>> (unquote expr)
 3
->>>
 ```
 
 ## Complex Types
@@ -426,23 +418,94 @@ Common ```fn``` (higher order) functions:
 * List transforms: ```filter```, ```map```, ```reduce```, ```zip```
 * Predicates: ```fn?```, ```any```, ```all```
 
-## Evaluation, Looping, Etc.
+## Branching and Looping
 
-quote, unquote
-if, cond, switch, while
-for, foreach
-let
-begin
+Slisp has your standard control structures: ```if```, ```cond```, ```switch```.
+
+```lisp
+>>> a = 3
+3
+>>> (if (a > 0) "positive")
+"positive"
+>>> (if (a < 0) "negative" "positive")
+"positive"
+>>> (cond
+...   ((a < 0) "negative")
+...   ((a > 0) "positive")
+...   (true "zero"))
+"positive"
+>>> (switch thing
+...   ("sky" "blue")
+...   ("banana" "yellow")
+...   ("unknown color"))
+"blue"
+```
+
+If you need multiple statements evaluating inside your ```if```, ```cond```, ```switch``` branch you'll use ```begin```. ```while``` loops are supported, and ```for``` is an alias for ```foreach```.
+
+```lisp
+>>> sum = 0
+0
+>>> (for num in (1 .. 100)
+...   (sum += num))
+5050
+```
+
+Summary of common branching and looping functions:
+* Branching: ```if```, ```cond```, ```switch```, ```begin```
+* Looping: ```for``` / ```foreach```, ```while```
 
 ## I/O
 
-console i/o
-print, display
-prompt
+Console I/O isn't very developed at this stage. Use ```display``` to dump a value or symbol.
+Use ```print``` is like display except it renders ```str``` without enclosing double quotes.
+You can use ```format``` for ```str``` substitution, but alignment, padding and other format specifiers are not supported.
+```prompt``` reads a line of text from stdin.
 
-file i/o
+```lisp
+>>> (def person.read ()
+...   (list (prompt "name: ")
+...         (prompt "age: ")))
+<Function>
+>>> (def person.print (p)
+...   (let ((name (nth p 0))
+...         (age  (nth p 1)))
+...    (print (format "{name} is {age}"))))
+<Function>
+>>> (set js (person.read))
+name: jon smith
+age: 42
+("jon smith" "42")
+>>> (person.print js)
+jon smith is 42
+()
+```
 
-## Reflection
+File I/O at this point is bare bones. You can check for the existence of a file, delete it, read all lines from a text based file, and create new (or overwrite) an existing text based file with lines of text.
 
-## Multiple Script Files
-import
+Common I/O functions:
+* ```str``` Formatting: ```format```
+* Console I/O: ```display```, ```print```, ```prompt```
+* File I/O: ```file.delete```, ```file.exists```, ```file.readlines```, ```file.writelines```
+
+## Modules, Packages, Includes, Requires
+
+There is currently no system yet for modules / packages. However, you can load external script files using ```import```
+
+```lisp
+>>> (import mylib)
+()
+>>> (say "hi")
+hi
+>>> # Assuming mylib.slisp defines the function "hi"
+```
+
+There's no concept of namespaces - effectively, ```import``` simply runs the external file with minimal output.
+
+## Macros
+
+Not yet implemented!
+
+## Classes
+
+Not yet implemented!
